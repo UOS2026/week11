@@ -1,0 +1,1 @@
+{"w_concept": 0.25, "concept_scale": 100.0, "w_artist": 3.0, "sinkhorn_iters": 3, "em_steps": 5, "kappa": 20.0, "w_image": 0.5, "w_year": 1.0, "year_min_sd": 25.0}

@@ -1,0 +1,9 @@
+# local environment and caches
+.venv/
+__pycache__/
+work/
+# course data (26 MB, downloaded by the notebook's loader) and its copies in the run folders
+data/
+final/**/ailab_wikiart_*.npz
+# CLIP text embeddings of titles/artists (57 MB, rebuilt by scripts/archive/enc_all.py); not used by the final method
+text_cache/
