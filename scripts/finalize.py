@@ -1,4 +1,4 @@
-"""Insert the Results Report (and two references) into the executed final notebook.
+"""Insert the Results Report, our explanation cells and two references into the executed final notebook.
 
 Only markdown cells change; every code cell and output is asserted identical to
 final/AILAB_w11_final_executed.ipynb (the single run that evaluated Test).
@@ -24,6 +24,11 @@ cells = nb["cells"]
 src = lambda c: "".join(c["source"])
 (i_rep,) = [i for i, c in enumerate(cells) if src(c).startswith("## 6. Results Report")]
 set_src(cells[i_rep], (ROOT / "scripts" / "report.md").read_text(encoding="utf-8").rstrip())
+# our explanation cells, re-read from nb_cells/ (markdown only)
+for head, name in [("### 2.4 작품 메타데이터", "meta.md"), ("#### 3.1.1 우리 방법", "method.md"),
+                   ("### 4.2 우리가 해 본 실험", "ladder.md"), ("### 5.2 Test 결과 더 보기", "qual.md")]:
+    (i_md,) = [i for i, c in enumerate(cells) if c["cell_type"] == "markdown" and src(c).startswith(head)]
+    set_src(cells[i_md], (ROOT / "scripts" / "nb_cells" / name).read_text(encoding="utf-8").rstrip())
 (i_ref,) = [i for i, c in enumerate(cells) if src(c).startswith("### References")]
 set_src(cells[i_ref], src(cells[i_ref]).rstrip() + "\n" + EXTRA_REFS)
 # the instructor notebook is nbformat 4.4 (no cell ids); drop the ids our build added
