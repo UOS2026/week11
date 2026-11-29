@@ -1,0 +1,307 @@
+{
+  "42": {
+    "ensemble": [
+      {
+        "artist": 1.45,
+        "artist_graph": 0.22,
+        "artist_graph_neighbors": 5,
+        "artist_text": 0.1,
+        "artist_text_mode": "references",
+        "balance": 0.25,
+        "center": 1.2,
+        "class_scale": 0.35,
+        "concept": 0.45,
+        "concept_mode": "standard",
+        "dictionary_artist": 4.0,
+        "dictionary_mode": "alias",
+        "example_mode": "top",
+        "example_prompt": 0.15,
+        "prompt": 0.55
+      },
+      {
+        "artist": 1.3,
+        "artist_graph": 0.22,
+        "artist_graph_neighbors": 5,
+        "balance": 0.25,
+        "center": 1.2,
+        "class_scale": 0.35,
+        "concept": 0.45,
+        "concept_mode": "standard",
+        "dictionary_artist": 4.0,
+        "dictionary_mode": "alias",
+        "example_mode": "top",
+        "example_prompt": 0.15,
+        "prompt": 0.55
+      }
+    ],
+    "ensemble_balance": 0.12,
+    "ensemble_mode": "mean"
+  },
+  "43": {
+    "ensemble": [
+      {
+        "ensemble": [
+          {
+            "artist": 0.95,
+            "center": 0.7,
+            "class_scale": 0.85,
+            "concept": 0.4,
+            "concept_mode": "top",
+            "proto_count": 12,
+            "prototype": 0.55
+          },
+          {
+            "artist": 1.05,
+            "artist_balance": 0.75,
+            "artist_mode": "top_evidence",
+            "balance": 0.5,
+            "center": 0.8,
+            "class_scale": 0.85,
+            "concept": 0.4,
+            "concept_mode": "top",
+            "proto_count": 12,
+            "prototype": 0.55,
+            "temperature": 1.0
+          }
+        ],
+        "ensemble_balance": 0.18,
+        "ensemble_mode": "robust",
+        "title_pool": 0.85,
+        "title_weight": 0.08
+      },
+      {
+        "artist": 1.0,
+        "artist_balance": 0.75,
+        "artist_mode": "top_evidence",
+        "artist_text": 0.4,
+        "artist_text_mode": "references+description",
+        "balance": 0.5,
+        "center": 0.8,
+        "class_scale": 0.85,
+        "concept": 0.4,
+        "concept_mode": "top",
+        "proto_count": 12,
+        "prototype": 0.55,
+        "temperature": 1.0
+      }
+    ],
+    "ensemble_balance": 0.12,
+    "ensemble_mode": "reliability"
+  },
+  "44": {
+    "ensemble": [
+      {
+        "ensemble": [
+          {
+            "ensemble": [
+              {
+                "artist": 1.0,
+                "balance": 0.4,
+                "center": 1.2,
+                "class_scale": 0.85,
+                "concept": 0.2,
+                "concept_mode": "top",
+                "dictionary_artist": 4.0,
+                "dictionary_mode": "alias",
+                "prompt": 0.55
+              },
+              {
+                "artist": 1.25,
+                "balance": 0.4,
+                "center": 1.15,
+                "class_scale": 0.85,
+                "concept": 0.2,
+                "concept_mode": "top",
+                "dictionary_artist": 4.0,
+                "dictionary_mode": "alias",
+                "prompt": 0.55
+              },
+              {
+                "artist": 1.05,
+                "artist_balance": 0.75,
+                "artist_mode": "votes",
+                "balance": 0.2,
+                "center": 1.2,
+                "class_scale": 0.85,
+                "concept": 0.2,
+                "concept_mode": "top",
+                "dictionary_artist": 4.0,
+                "dictionary_mode": "alias",
+                "prompt": 0.55,
+                "temperature": 1.0
+              },
+              {
+                "artist": 1.35,
+                "balance": 0.0,
+                "center": 1.2,
+                "concept": 0.3,
+                "example_mode": "mean",
+                "example_prompt": 0.15,
+                "prompt": 0.55
+              }
+            ],
+            "ensemble_balance": 0.06,
+            "ensemble_mode": "robust"
+          },
+          {
+            "artist": 1.45,
+            "artist_balance": 0.75,
+            "artist_mode": "votes",
+            "artist_text": 0.22,
+            "artist_text_mode": "references",
+            "balance": 0.2,
+            "center": 1.2,
+            "class_scale": 0.85,
+            "concept": 0.2,
+            "concept_mode": "top",
+            "dictionary_artist": 4.0,
+            "dictionary_mode": "alias",
+            "prompt": 0.55,
+            "temperature": 1.0
+          }
+        ],
+        "ensemble_balance": 0.12,
+        "ensemble_mode": "reliability"
+      },
+      {
+        "artist": 1.45,
+        "artist_balance": 0.75,
+        "artist_mode": "votes",
+        "artist_text": 0.22,
+        "artist_text_mode": "references",
+        "axis_damping": 1.4,
+        "axis_weight": 0.12,
+        "balance": 0.2,
+        "center": 1.2,
+        "class_scale": 0.85,
+        "concept": 0.2,
+        "concept_mode": "top",
+        "dictionary_artist": 4.0,
+        "dictionary_mode": "alias",
+        "prompt": 0.55,
+        "temperature": 1.0
+      }
+    ],
+    "ensemble_balance": 0.04,
+    "ensemble_mode": "mean"
+  },
+  "45": {
+    "artist": 1.0,
+    "artist_text": 0.22,
+    "artist_text_mode": "references",
+    "balance": 0.0,
+    "center": 1.15,
+    "class_scale": 0.65,
+    "concept": 0.65,
+    "concept_mode": "standard",
+    "discriminant": 0.3,
+    "example_mode": "top",
+    "example_prompt": 0.15,
+    "pseudo_steps": 3,
+    "pseudo_top": 120,
+    "quantile_strength": 0.5,
+    "ridge_regularizer": 0.8,
+    "score_quantile": 0.15
+  },
+  "46": {
+    "ensemble": [
+      {
+        "ensemble": [
+          {
+            "artist": 1.0,
+            "artist_text": 0.22,
+            "artist_text_mode": "references",
+            "balance": 0.0,
+            "center": 1.25,
+            "class_scale": 0.65,
+            "concept": 0.35,
+            "dictionary_artist": 0.0,
+            "dictionary_mode": "exact",
+            "discriminant": 0.3,
+            "example_mode": "top",
+            "example_prompt": 0.7,
+            "prompt": 0.4,
+            "prompt_mode": "mean",
+            "pseudo_steps": 3,
+            "pseudo_top": 120,
+            "quantile_strength": 0.5,
+            "ridge_regularizer": 0.8,
+            "score_quantile": 0.95
+          },
+          {
+            "artist": 0.9,
+            "artist_balance": 0.5,
+            "artist_neighbors": 20,
+            "artist_text": 0.08,
+            "artist_text_mode": "class",
+            "balance": 0.12,
+            "center": 1.25,
+            "class_scale": 0.65,
+            "concept": 0.35,
+            "dictionary_artist": 0.0,
+            "dictionary_mode": "exact",
+            "discriminant": 0.3,
+            "example_mode": "top",
+            "example_prompt": 0.7,
+            "local_artist": 0.4,
+            "prompt": 0.4,
+            "prompt_mode": "mean",
+            "pseudo_steps": 3,
+            "pseudo_top": 120,
+            "quantile_strength": 0.5,
+            "ridge_regularizer": 0.8,
+            "score_quantile": 0.95
+          },
+          {
+            "artist": 1.35,
+            "artist_text": 0.08,
+            "artist_text_mode": "class",
+            "balance": 0.0,
+            "center": 1.25,
+            "class_scale": 0.65,
+            "concept": 0.35,
+            "dictionary_artist": 0.0,
+            "dictionary_mode": "exact",
+            "discriminant": 0.3,
+            "example_mode": "top",
+            "example_prompt": 0.7,
+            "prompt": 0.4,
+            "prompt_mode": "mean",
+            "pseudo_steps": 3,
+            "pseudo_top": 120,
+            "quantile_strength": 0.5,
+            "ridge_regularizer": 0.8,
+            "score_quantile": 0.95
+          }
+        ],
+        "ensemble_balance": 0.0,
+        "ensemble_mode": "reliability"
+      },
+      {
+        "artist": 1.0,
+        "artist_text": 0.22,
+        "artist_text_mode": "references",
+        "axis_damping": 0.35,
+        "axis_weight": 0.3,
+        "balance": 0.0,
+        "center": 1.25,
+        "class_scale": 0.65,
+        "concept": 0.35,
+        "dictionary_artist": 0.0,
+        "dictionary_mode": "exact",
+        "discriminant": 0.3,
+        "example_mode": "top",
+        "example_prompt": 0.7,
+        "prompt": 0.4,
+        "prompt_mode": "mean",
+        "pseudo_steps": 3,
+        "pseudo_top": 120,
+        "quantile_strength": 0.5,
+        "ridge_regularizer": 0.8,
+        "score_quantile": 0.95
+      }
+    ],
+    "ensemble_balance": 0.04,
+    "ensemble_mode": "mean"
+  }
+}

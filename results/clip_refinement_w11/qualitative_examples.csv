@@ -1,0 +1,3 @@
+case,author,filename,truth,prediction,clip_confidence
+correct,allan ramsay,Rococo/allan-ramsay_hon-mary-townshend-the-daughter-of-charles-townshend-2nd-viscount-townshend-of-raynham-and.jpg,Rococo,Rococo,0.15839405357837677
+wrong,vasily sadovnikov,Realism/vasily-sadovnikov_entrance-into-verkiai-palace-vilnius-lithuania-1848.jpg,Realism,Rococo,0.1466427743434906
