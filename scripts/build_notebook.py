@@ -2,8 +2,9 @@
 
 Changed cells: team members; the provided refiners cell (only custom_refine() replaced,
 see nbcells.refine_cell); CUSTOM_CONFIGS (final settings); the Results Report.
-Added: §2.4 title/year metadata cell, §3.1.1 method description, §4.2 Validation-only
-experiment ladder and analysis, §5.2 extra qualitative/quantitative analysis after the Test cell.
+Added: §2.4 team text features (encode_texts), §2.5 team refinement library (myeonghee V2-V6),
+§3.1.1 method description, §4.2 Validation-only team comparison and selection,
+§5.2 extra qualitative/quantitative analysis after the Test cell.
 Everything else — including FINAL TEST EVALUATION — stays byte-identical (asserted).
 
 usage: python scripts/build_notebook.py <final_config.json> <out.ipynb> [--prefinal]
@@ -51,10 +52,13 @@ def read(name):
 
 
 def configs_literal(cfg):
-    body = ",\n    ".join(f"{k}={v!r}" for k, v in cfg.items())
-    return ("# FINAL (Validation-selected in §4.2): one shared setting for all five seeds.\n"
-            f"FINAL_CONFIG = dict(\n    {body},\n)\n"
-            "CUSTOM_CONFIGS = {seed: dict(FINAL_CONFIG) for seed in SEEDS}\n")
+    import pprint
+    body = pprint.pformat(cfg, width=110, sort_dicts=False)
+    return ("import copy\n\n"
+            "# FINAL (Validation-selected in §4.2): myeonghee V6, course data only. One shared setting\n"
+            "# for all five seeds; v2..v6 are the settings of each stage of team_refine() (§2.5).\n"
+            f"FINAL_CONFIG = {body}\n"
+            "CUSTOM_CONFIGS = {seed: copy.deepcopy(FINAL_CONFIG) for seed in SEEDS}\n")
 
 
 def main():
@@ -98,7 +102,8 @@ def main():
     (i_ref2,) = find("# PROVIDED BASELINES; EDIT custom_refine() ONLY")
     cells.insert(i_ref2 + 1, new_cell("markdown", read("method.md")))
     (i_enc,) = find("def encode_texts(strings, cache_key=None):")
-    cells[i_enc + 1:i_enc + 1] = [new_cell("markdown", read("meta.md")), new_cell("code", nbcells.meta_cell())]
+    cells[i_enc + 1:i_enc + 1] = [new_cell("markdown", read("text.md")), new_cell("code", nbcells.text_cell()),
+                                  new_cell("markdown", read("lib.md")), new_cell("code", nbcells.lib_cell())]
 
     (i_final2,) = find("# FINAL TEST EVALUATION — DO NOT MODIFY")
     assert cells[i_final2]["source"] == final_source

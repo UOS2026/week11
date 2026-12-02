@@ -14,5 +14,9 @@ def refine_cell():
     return src[:start] + new + src[stop:]
 
 
-def meta_cell():
-    return (HERE / "meta_code.py").read_text(encoding="utf-8").rstrip("\n")
+def text_cell():
+    return (HERE / "team_text.py").read_text(encoding="utf-8").rstrip("\n")
+
+
+def lib_cell():
+    return (HERE / "team_lib.py").read_text(encoding="utf-8").rstrip("\n")

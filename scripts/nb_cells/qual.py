@@ -46,19 +46,26 @@ axes[1].set_title("Your Method, Test, 5 seeds summed (row %)", fontsize=9)
 plt.tight_layout()
 plt.show()
 
-# 3) pool statistics on Test
+# 3) CGPR graph diagnostics, and accuracy on paintings with / without a year in the title
 print("CGPR graph diagnostics (Validation vs Test pools):")
 display(pd.DataFrame(CGPR_DIAGNOSTICS).T.round(2))
-print("Our pool statistics (Test pools):")
-display(pd.DataFrame({k: {m: v for m, v in d.items() if "per style" not in m}
-                      for k, d in MY_DIAGNOSTICS.items() if k.startswith("test")}).T.round(1))
-years_test = pd.DataFrame({f"seed {s}": MY_DIAGNOSTICS[f"test_{s}"]["year mean per style"] for s in SEEDS},
-                          index=CLASS_NAMES)
-true_median = pd.Series([int(np.median(TITLE_YEAR[(LABELS == c) & (TITLE_YEAR > 0)])) for c in range(NUM_CLASSES)],
-                        index=CLASS_NAMES)
-years_test["true median (labels, analysis only)"] = true_median
-print("Year mean per style estimated by EM on the Test pools vs the true median (analysis only)")
-display(years_test)
+YEAR = np.array([title_year(f) for f in DATA["image_filename"]])     # same parser as the method
+rows = []
+for s in SEEDS:
+    idx = SPLITS[s]["test"]
+    _, g = np.unique(DATA["artist"][idx], return_inverse=True)
+    dated_artist = np.bincount(g, weights=YEAR[idx] > 0)[g] > 0
+    groups = {"own title year": YEAR[idx] > 0,
+              "no year, artist has dated works": (YEAR[idx] <= 0) & dated_artist,
+              "no year anywhere for the artist": (YEAR[idx] <= 0) & ~dated_artist}
+    for m in METHODS:
+        ok = test_pred[m][s] == LABELS[idx]
+        for name, mask in groups.items():
+            rows.append({"method": m, "group": name, "seed": s, "n": int(mask.sum()), "accuracy": 100 * ok[mask].mean()})
+year_df = (pd.DataFrame(rows).groupby(["group", "method"]).agg(paintings=("n", "sum"), accuracy=("accuracy", "mean"))
+           .unstack("method"))
+print("Plain accuracy (%) by year information (Test, mean over seeds)")
+display(year_df.round(1))
 
 # 4) accuracy by artist size (Test, all seeds pooled)
 rows = []
@@ -70,7 +77,7 @@ for s in SEEDS:
         ok = test_pred[m][s] == LABELS[idx]
         for lo, hi in [(1, 5), (6, 20), (21, 60), (61, 10**6)]:
             mask = (size >= lo) & (size <= hi)
-            rows.append({"method": m, "paintings per artist": f"{lo}-{hi if hi < 10**6 else ''}",
+            rows.append({"method": m, "paintings per artist": f"{lo:02d}-{hi:02d}" if hi < 10**6 else f"{lo}+",
                          "seed": s, "n": int(mask.sum()), "accuracy": 100 * ok[mask].mean()})
 size_df = (pd.DataFrame(rows).groupby(["paintings per artist", "method"])
            .agg(paintings=("n", "sum"), accuracy=("accuracy", "mean")).unstack("method"))
@@ -81,23 +88,26 @@ display(size_df.round(1))
 s = SEEDS[0]
 idx = SPLITS[s]["test"]
 pos = {int(i): r for r, i in enumerate(idx)}
-thumb_ids = [int(i) for i in DATA["thumbnail_index"]]
-thumb_row = {i: k for k, i in enumerate(thumb_ids)}
+thumb_row = {int(i): k for k, i in enumerate(DATA["thumbnail_index"])}
+thumb_ids = [i for i in thumb_row if i in pos]          # thumbnails that are in this pool
 van, ours = test_pred["Vanilla CLIP"][s], test_pred["Your Method"][s]
 conf = DATA["zero_shot_scores"].max(axis=1)              # Vanilla CLIP confidence
 fixed = sorted([i for i in thumb_ids if van[pos[i]] != LABELS[i] and ours[pos[i]] == LABELS[i]], key=lambda i: -conf[i])
 wrong = sorted([i for i in thumb_ids if ours[pos[i]] != LABELS[i]], key=lambda i: -conf[i])
-print(f"seed {s}, 600 thumbnails: Vanilla right {sum(van[pos[i]] == LABELS[i] for i in thumb_ids)}, "
+print(f"seed {s}, {len(thumb_ids)} thumbnails in the pool: Vanilla right {sum(van[pos[i]] == LABELS[i] for i in thumb_ids)}, "
       f"ours right {sum(ours[pos[i]] == LABELS[i] for i in thumb_ids)}, fixed by ours {len(fixed)}, "
       f"broken by ours {sum(van[pos[i]] == LABELS[i] and ours[pos[i]] != LABELS[i] for i in thumb_ids)}")
 
 
 def show(ids, title):
+    if not ids:
+        print(f"(no thumbnails for: {title})")
+        return
     fig, axes = plt.subplots(1, len(ids), figsize=(3.0 * len(ids), 3.9))
     for ax, i in zip(np.atleast_1d(axes), ids):
         ax.imshow(np.array(Image.open(io.BytesIO(bytes(DATA["thumbnail_jpeg"][thumb_row[i]])))))
         ax.axis("off")
-        yr = TITLE_YEAR[i] if TITLE_YEAR[i] > 0 else "-"
+        yr = YEAR[i] if YEAR[i] > 0 else "-"
         ax.set_title(f"{DATA['artist'][i]} ({yr})\ntrue: {CLASS_NAMES[LABELS[i]]}\n"
                      f"vanilla: {CLASS_NAMES[van[pos[i]]]}\nours: {CLASS_NAMES[ours[pos[i]]]}", fontsize=7.5)
     fig.suptitle(title, fontsize=10)

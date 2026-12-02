@@ -1,0 +1,121 @@
+{
+ "v2": {
+  "family": "weighted",
+  "members": [
+   {
+    "family": "enhanced",
+    "config": {
+     "semantic": 0.1,
+     "proto_center": 0.0,
+     "balance": 1.0,
+     "artist_fit": 0.6,
+     "damping": 0.15,
+     "kernel": 20,
+     "concept": 0.32,
+     "white": 0.7,
+     "graph": 0.0,
+     "temporal": 2.0,
+     "artist_retain": 0.7
+    }
+   },
+   {
+    "family": "enhanced",
+    "config": {
+     "semantic": 0.0,
+     "proto_center": 0.0,
+     "balance": 1.0,
+     "artist_fit": 0.55,
+     "temporal": 1.25,
+     "artist_retain": 1.0,
+     "sigma": 25.0,
+     "image": 0.7,
+     "white": 0.7,
+     "graph": 0.0,
+     "start_sem": 0.35,
+     "prompt": 0.4,
+     "artist_text": 0.0
+    }
+   }
+  ],
+  "weights": [
+   0.75,
+   0.25
+  ]
+ },
+ "v3": {
+  "phase": {
+   "config": {
+    "semantic": 0.0,
+    "proto_center": 0.0,
+    "balance": 1.0,
+    "artist_fit": 0.55,
+    "temporal": 1.25,
+    "artist_retain": 1.0,
+    "sigma": 25.0,
+    "image": 0.7,
+    "white": 0.7,
+    "graph": 0.0,
+    "start_sem": 0.35,
+    "prompt": 0.4,
+    "artist_text": 0.0
+   },
+   "spec": {
+    "local": 0.0,
+    "purity": 0.0,
+    "shrink": 0.35,
+    "equal_artist": 1.0,
+    "start": 1.0
+   },
+   "weight": 0.75
+  },
+  "config": {
+   "example": 0.06,
+   "name": 0.9,
+   "margin": 0.4,
+   "size_prior": -0.25,
+   "prior": -0.15,
+   "entropy": 0.7
+  }
+ },
+ "v4": {
+  "config": {
+   "style": 0.142,
+   "density": -0.127,
+   "ridge": 1.0,
+   "gallery": -0.13,
+   "k": 12,
+   "view": "chronology",
+   "prior": -0.069
+  },
+  "extra": {
+   "era": 0.0,
+   "band": 23.0,
+   "mass_shift": 0.201
+  }
+ },
+ "v5": {
+  "power": -0.3,
+  "bias": 0.0
+ },
+ "v6": {
+  "persistence": 0.85,
+  "spread": 35.0,
+  "visual": 0.0,
+  "config": {
+   "strength": 0.65,
+   "agreement": -0.55,
+   "gate": 0.75
+  },
+  "alternative": {
+   "artist": 2.5,
+   "em": 6,
+   "artist_fit": 0.55,
+   "white": 0.65,
+   "image": 0.7,
+   "temporal": 1.35,
+   "sigma": 23.0,
+   "concept": 0.32,
+   "prompt": 0.35
+  }
+ }
+}

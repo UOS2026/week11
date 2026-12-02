@@ -1,14 +1,14 @@
 """Insert the Results Report, our explanation cells and two references into the executed final notebook.
 
 Only markdown cells change; every code cell and output is asserted identical to
-final/AILAB_w11_final_executed.ipynb (the single run that evaluated Test).
+final/team_v6/run/AILAB_w11_final_executed.ipynb (the single run that evaluated Test).
 usage: python scripts/finalize.py <out.ipynb>
 """
 import copy, json, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "final" / "AILAB_w11_final_executed.ipynb"
+SRC = ROOT / "final" / "team_v6" / "run" / "AILAB_w11_final_executed.ipynb"
 EXTRA_REFS = """6. M. Cuturi, [*Sinkhorn Distances: Lightspeed Computation of Optimal Transport*](https://arxiv.org/abs/1306.0895), NeurIPS 2013.
 7. M. Zanella, B. Gérin, and I. Ben Ayed, [*Boosting Vision-Language Models with Transduction*](https://arxiv.org/abs/2406.01837), NeurIPS 2024."""
 
@@ -25,8 +25,9 @@ src = lambda c: "".join(c["source"])
 (i_rep,) = [i for i, c in enumerate(cells) if src(c).startswith("## 6. Results Report")]
 set_src(cells[i_rep], (ROOT / "scripts" / "report.md").read_text(encoding="utf-8").rstrip())
 # our explanation cells, re-read from nb_cells/ (markdown only)
-for head, name in [("### 2.4 작품 메타데이터", "meta.md"), ("#### 3.1.1 우리 방법", "method.md"),
-                   ("### 4.2 우리가 해 본 실험", "ladder.md"), ("### 5.2 Test 결과 더 보기", "qual.md")]:
+for head, name in [("### 2.4 팀 텍스트 근거", "text.md"), ("### 2.5 팀 보정 라이브러리", "lib.md"),
+                   ("#### 3.1.1 최종 방법", "method.md"), ("### 4.2 팀원 방법 비교", "ladder.md"),
+                   ("### 5.2 Test 결과 더 보기", "qual.md")]:
     (i_md,) = [i for i, c in enumerate(cells) if c["cell_type"] == "markdown" and src(c).startswith(head)]
     set_src(cells[i_md], (ROOT / "scripts" / "nb_cells" / name).read_text(encoding="utf-8").rstrip())
 (i_ref,) = [i for i, c in enumerate(cells) if src(c).startswith("### References")]

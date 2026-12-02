@@ -22,7 +22,8 @@ def load(workdir, text_cache=None):
     with contextlib.redirect_stdout(buf):
         for i in [10, 12, 14]:
             exec(compile(src[i], f"<cell {i}>", "exec"), ns)
-        exec(compile(nbcells.meta_cell(), "<meta>", "exec"), ns)
+        exec(compile(nbcells.text_cell(), "<team text>", "exec"), ns)
+        exec(compile(nbcells.lib_cell(), "<team lib>", "exec"), ns)
         for i in [16, 18, 20]:
             exec(compile(src[i], f"<cell {i}>", "exec"), ns)
     return ns
