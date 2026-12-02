@@ -1,0 +1,15 @@
+probe,s42,s43,s44,s45,s46,mean,vs V6,seeds up,min
+V6 (reference),68.93,70.905,67.989,71.111,70.677,69.922,0.0,0,67.989
+T extra descriptions: Expressionism,68.866,71.078,68.024,71.009,70.784,69.952,0.03,3,68.024
+T extra descriptions: Post Impressionism,68.985,70.873,67.903,71.021,70.663,69.889,-0.033,1,67.903
+T extra descriptions: Impressionism,69.056,70.971,67.76,70.997,70.878,69.932,0.01,3,67.76
+"T extra descriptions: Expressionism, Post Impressionism, Impressionism",69.056,70.981,67.732,70.829,70.757,69.871,-0.052,3,67.732
+"S artist=2.0, artist-level prior beta=0.0",68.942,71.083,67.864,70.371,71.642,69.98,0.058,3,67.864
+"S artist=2.0, artist-level prior beta=0.3",68.788,71.169,67.953,70.369,71.652,69.986,0.064,2,67.953
+"S artist=2.0, artist-level prior beta=0.6",68.867,71.209,68.104,70.376,71.556,70.022,0.1,3,68.104
+"S artist=2.5, artist-level prior beta=0.0",69.011,70.992,68.029,70.827,71.762,70.124,0.202,4,68.029
+"S artist=2.5, artist-level prior beta=0.3",68.892,71.096,68.039,70.776,71.564,70.074,0.151,3,68.039
+"S artist=2.5, artist-level prior beta=0.6",68.982,71.278,68.181,70.681,71.679,70.16,0.238,4,68.181
+"S artist=3.0, artist-level prior beta=0.0",68.93,70.905,67.989,71.111,70.677,69.922,0.0,0,67.989
+"S artist=3.0, artist-level prior beta=0.3",69.013,70.994,68.188,71.072,70.767,70.007,0.085,4,68.188
+"S artist=3.0, artist-level prior beta=0.6",68.983,71.162,68.208,70.941,70.926,70.044,0.121,4,68.208
